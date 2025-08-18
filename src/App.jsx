@@ -30,9 +30,7 @@ if (search !== "") {
       eventfilterData = search === "" ? data : data.filter(e => e.name === search || e.eventTags.find(e => e == search)  )
     // console.log(data)
 }
-if(error){
-    return (<div>an error occured : {error} </div>)
-} else {
+
   
 
   return (
@@ -68,7 +66,7 @@ if(error){
   
     </div>
   )
-}
+
   
 }
 
