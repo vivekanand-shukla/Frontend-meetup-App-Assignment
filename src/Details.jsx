@@ -52,7 +52,7 @@ const Details = () => {
             
             <div className="col-md-4 mt-5">
               <div className="card mb-3 p-3">
-                <p> &#x23F0; {new Date(data.eventStart).toLocaleString()} <br /> to <br /> {new Date(data.eventEnd).toLocaleString()}</p>
+                <p>{new Date(data.eventStart).toLocaleString()} <br /> to <br /> {new Date(data.eventEnd).toLocaleString()}</p>
                 <p> {data.venue}</p>
                 <p> ₹{data.price}</p>
               </div>
