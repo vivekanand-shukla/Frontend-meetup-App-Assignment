@@ -13,7 +13,7 @@ function App() {
       setFilter(e)
     
     }
- let eventfilterData = data;
+ let eventfilterData = data || [];
 
 if (filter !== "all") {
   eventfilterData = eventfilterData.filter(e => e.eventType === filter);
@@ -27,14 +27,14 @@ if (filter !== "all") {
 
       
 if (search !== "") {
-      eventfilterData = search === "" ? data : data.filter(e => e.name === search || e.eventTags.find(e => e == search)  )
+      eventfilterData = search === "" ? data : data.filter(e => e.name.toLowerCase() === search.toLowerCase() || e.eventTags.find(e => e.toLowerCase() == search.toLowerCase())  )
     // console.log(data)
 }
 
   
 
   return (
-    <div style={{ backgroundColor: "#rgb(233 233 233)", height: "100vh", }}>
+    <div style={{ backgroundColor: "rgb(233 233 233)", height: "200vh", }}>
 
       <div className="container d-flex justify-content-between py-3">
         <img src="https://logos-world.net/wp-content/uploads/2021/02/Meetup-Symbol-700x394.png" alt="meetup" height="50px" />
@@ -60,8 +60,9 @@ if (search !== "") {
 </div>
       </div>
        < div className="container p-2 py-3 d-flex justify-content-evenly flex-wrap">
-       { eventfilterData? eventfilterData.map(d => <div key={d._id}><Link to={`/details/${d._id}`}>See More Detail about the meetup</Link>  <Card   data = {d}/>   </div>      ) : loading &&  "Loading...."} 
-        <p>{error && <p>There might be some issue because not so well deployed somtime backed not work  error is : {error}</p>}</p>   
+       { eventfilterData.length >0 && eventfilterData.map(d => <div key={d._id}><Link to={`/details/${d._id}`}>See More Detail about the meetup</Link>  <Card   data = {d}/>   </div>      ) } 
+        <p>{error && <p>There might be some issue because not so well deployed somtime backed not work  error is : {error}</p>}</p>  
+      { loading &&  <p>Loading ...</p> }
        </div>
   
     </div>
