@@ -58,7 +58,7 @@ if (search !== "") {
       </div>
        < div className="container p-2 py-3 d-flex justify-content-evenly flex-wrap">
        { eventfilterData? eventfilterData.map(d => <div key={d._id}><Link to={`/details/${d._id}`}>See More Detail about the meetup</Link>  <Card   data = {d}/>   </div>      ) : loading &&  "Loading...."} 
-           
+        <p>{error && <p>There might be some issue because not so well deployed somtime backed not work  error is : {error}</p>}</p>   
        </div>
   
     </div>
