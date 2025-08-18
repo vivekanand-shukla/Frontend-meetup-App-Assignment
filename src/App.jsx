@@ -30,6 +30,9 @@ if (search !== "") {
       eventfilterData = search === "" ? data : data.filter(e => e.name === search || e.eventTags.find(e => e == search)  )
     // console.log(data)
 }
+if(error){
+    return (<div>an error occured : {error} </div>)
+}
   return (
     <div style={{ backgroundColor: "#rgb(233 233 233)", height: "100vh", }}>
 
