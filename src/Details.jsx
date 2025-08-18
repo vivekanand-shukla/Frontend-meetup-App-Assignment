@@ -11,12 +11,12 @@ const Details = () => {
   if (!data) return null
 
    return  (
-    <div>
-      <div style={{ backgroundColor: "rgb(233 233 233)", minHeight: "130vh" }}>
+    <div  style={{ backgroundColor: "rgb(233 233 233)",  }} className='pb-5'>
+      <div  className='container'>
         <div className="container d-flex justify-content-between py-3">
           <img src="https://logos-world.net/wp-content/uploads/2021/02/Meetup-Symbol-700x394.png" alt="meetup" height="50px" />
-          <div style={{ width: "300px" }}>
-            <input type="text" className="form-control" placeholder="🔍 search for the title and tags" />
+          <div style={{ width: "300px"  , }}>
+            <input type="text" className="form-control container-fluid" placeholder="🔍 search for the title and tags" />
           </div>
         </div>
 
@@ -32,7 +32,7 @@ const Details = () => {
           <div className="row">
            
             <div className="col-md-8">
-              <img src={data.eventUrl} alt={data.name} className="img-fluid rounded mb-3" style={{height:"500px", width:"1000px"}} />
+              <img src={data.eventUrl} alt={data.name}  style={{height:"500px", width:"1000px"}} className="img-fluid rounded mb-3" />
 
               <h5>Details:</h5>
               <p>{data.details}</p>
@@ -41,7 +41,7 @@ const Details = () => {
               <p><b>Dress Code:</b> {data.dressCode}</p>
               <p><b>Age Restrictions:</b> {data.age} and above</p>
 
-              <h5 className='my-3'>Event Tags:</h5>
+              <h5 className='my-3 mb-5'>Event Tags:</h5>
               <div>
                 {data.eventTags.map((tag, i) => (
                   <span key={i} className="text-light bg-danger rounded p-2 mx-2 my-3 ">{tag}</span>
@@ -50,7 +50,7 @@ const Details = () => {
             </div>
 
             
-            <div className="col-md-4">
+            <div className="col-md-4 mt-5">
               <div className="card mb-3 p-3">
                 <p> &#x23F0; {new Date(data.eventStart).toLocaleString()} <br /> to <br /> {new Date(data.eventEnd).toLocaleString()}</p>
                 <p> {data.venue}</p>
