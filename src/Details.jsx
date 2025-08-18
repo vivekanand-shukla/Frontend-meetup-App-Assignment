@@ -1,10 +1,10 @@
 import React from 'react'
 import { useParams } from 'react-router-dom'
 import useFetch from './useFetch'
-// https://backend-final-assignment-meetup-backend-czua1hdru.vercel.app/meetup
+// https://backend-final-assignment-meetup-bac-gamma.vercel.app/meetup
 const Details = () => {
   const { id } = useParams()
-  const { data, loading, error } = useFetch(`https://backend-final-assignment-meetup-backend-czua1hdru.vercel.app/meetup/${id}`)
+  const { data, loading, error } = useFetch(`https://backend-final-assignment-meetup-bac-gamma.vercel.app/meetup/${id}`)
 
   if (loading) return <div className="text-center mt-5">Loading...</div>
   if (error) return <div className="text-center mt-5 text-danger">Error loading data</div>
