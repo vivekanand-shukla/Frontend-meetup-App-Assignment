@@ -32,7 +32,9 @@ if (search !== "") {
 }
 if(error){
     return (<div>an error occured : {error} </div>)
-}
+} else {
+  
+
   return (
     <div style={{ backgroundColor: "#rgb(233 233 233)", height: "100vh", }}>
 
@@ -66,6 +68,8 @@ if(error){
   
     </div>
   )
+}
+  
 }
 
 export default App
