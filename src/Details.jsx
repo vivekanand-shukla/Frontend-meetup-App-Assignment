@@ -61,7 +61,7 @@ const Details = () => {
               <div className="d-flex flex-wrap gap-2">
                 {data.speakers.map(speaker => (
                   <div key={speaker._id} className="card p-2 text-center" style={{ width: "130px" }}>
-                    <div className="rounded-circle bg-light mx-auto mb-2" style={{ width: "60px", height: "60px" }}>{speaker.imgurl}</div>
+                    <div className="rounded-circle bg-light mx-auto mb-2" style={{ width: "60px", height: "60px" }}><img height="50px" width="50px" src={speaker.imgurl}/></div>
                     <b>{speaker.name}</b>
                     <p className="mb-0 small text-muted">{speaker.post}</p>
                   </div>
