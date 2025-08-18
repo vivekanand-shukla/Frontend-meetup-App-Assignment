@@ -1,5 +1,5 @@
 import "bootstrap/dist/css/bootstrap.min.css"
-import Card from "./components/card"
+import Card from "./components/Card"
 import useFetch from "./useFetch"
 import { useState } from "react"
 import {Link} from  'react-router-dom'
@@ -30,6 +30,9 @@ if (search !== "") {
       eventfilterData = search === "" ? data : data.filter(e => e.name === search || e.eventTags.find(e => e == search)  )
     // console.log(data)
 }
+
+  
+
   return (
     <div style={{ backgroundColor: "#rgb(233 233 233)", height: "100vh", }}>
 
@@ -63,6 +66,8 @@ if (search !== "") {
   
     </div>
   )
+
+  
 }
 
 export default App
