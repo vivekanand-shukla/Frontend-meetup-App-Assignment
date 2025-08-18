@@ -1,15 +1,15 @@
 import React from 'react'
 import { useParams } from 'react-router-dom'
 import useFetch from './useFetch'
-
+// https://backend-final-assignment-meetup-backend-czua1hdru.vercel.app/meetup
 const Details = () => {
   const { id } = useParams()
-  const { data, loading, error } = useFetch(`https://backend-final-assignment-meetup-bac.vercel.app/meetup/${id}`)
+  const { data, loading, error } = useFetch(`https://backend-final-assignment-meetup-backend-czua1hdru.vercel.app/meetup/${id}`)
 
   if (loading) return <div className="text-center mt-5">Loading...</div>
   if (error) return <div className="text-center mt-5 text-danger">Error loading data</div>
   if (!data) return null
-
+    console.log(data)
    return  (
     <div  style={{ backgroundColor: "rgb(233 233 233)",  }} className='pb-5'>
       <div  className='container'>
@@ -61,7 +61,7 @@ const Details = () => {
               <div className="d-flex flex-wrap gap-2">
                 {data.speakers.map(speaker => (
                   <div key={speaker._id} className="card p-2 text-center" style={{ width: "130px" }}>
-                    <div className="rounded-circle bg-light mx-auto mb-2" style={{ width: "60px", height: "60px" }}></div>
+                    <div className="rounded-circle bg-light mx-auto mb-2" style={{ width: "60px", height: "60px" }}>{speaker.imgurl}</div>
                     <b>{speaker.name}</b>
                     <p className="mb-0 small text-muted">{speaker.post}</p>
                   </div>

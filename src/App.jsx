@@ -5,7 +5,7 @@ import { useState } from "react"
 import {Link} from  'react-router-dom'
 function App() {
   
-  const {data, loading, error} =  useFetch(`https://backend-final-assignment-meetup-bac.vercel.app/meetup`)
+  const {data, loading, error} =  useFetch(`https://backend-final-assignment-meetup-backend-czua1hdru.vercel.app/meetup`)
   const [filter ,setFilter] = useState("all")
   const [search ,setSearch] = useState("")
   
